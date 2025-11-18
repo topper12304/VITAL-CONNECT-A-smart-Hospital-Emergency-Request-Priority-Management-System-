@@ -47,8 +47,8 @@ void free_inventory_memory(struct InventoryNode *root) {
 void display_menu() {
     printf("\n\n===== HOSPITAL EMERGENCY MANAGEMENT SYSTEM (C) =====\n");
     printf("--- Patient & Room Management (Linked List & Array) ---\n");
-    printf("1. Add New Patient (Triage Queue)\n");
-    printf("2. Display Patients (Queue/Details)\n");
+    printf("1. Add New Patient \n");
+    printf("2. Display Patients \n");
     printf("3. Update Patient Details\n");
     printf("4. Discharge Patient\n");
     printf("5. Manually Free a Room\n");
@@ -218,7 +218,7 @@ int main() {
             case 12: // Display Full Inventory
                 printf("\n==== FULL INVENTORY (Sorted by Item ID) ====\n");
                 printf("| %-8s | %-20s | %-8s |\n", "Item ID", "Name", "Quantity");
-                printf("--------------------------------------------\n");
+        
                 displayInventory(inventoryRoot);
                 printf("===========================================\n");
                 break;
@@ -241,3 +241,6 @@ int main() {
         }
     } while (1); // Loop chalta rahega jab tak 13 na dabaya jaye
 }
+
+/*
+PS C:\DS_PBL\Module\Hospital_Emergency_Management_system> gcc main.c Patient_Management.c Room_Management.c Doctor_Management.c Inventory.c -o hms*/

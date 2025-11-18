@@ -59,9 +59,9 @@ def add_patient():
         "1\n"                 # Menu choice: 1 (Add Patient)
         f"{name}\n"           # Name
         f"{age}\n"            # Age
-        f"Unknown\n"          # Gender (Hardcoded for simplicity; aap iske liye form mein field add kar sakte hain)
+        f"Unknown\n"          # Gender (Form se input leni chahiye)
         f"{disease}\n"        # Disease
-        f"9999999999\n"       # Contact (Hardcoded for simplicity)
+        f"9999999999\n"       # Contact (Form se input leni chahiye)
         f"{severity}\n"       # Severity
         "13\n"                # Final choice: 13 (Exit system)
     )
@@ -94,9 +94,60 @@ def display_patients():
     msg = "Emergency Queue Displayed (Check System Output below)"
     return render_template('index.html', message=msg, c_output=output)
 
+@app.route('/discharge_patient', methods=['POST'])
+def discharge_patient():
+    """Patient ko discharge karne ke liye C backend ko data bhejta hai (Menu 4)."""
+    
+    # 1. HTML form se data lena
+    discharge_name = request.form.get('discharge_name')
+
+    # 2. C program ke liye input sequence banana
+    input_data = (
+        "4\n"                   # Menu choice: 4 (Discharge Patient)
+        f"{discharge_name}\n"   # Patient Name
+        "13\n"                  # Final choice: 13 (Exit system)
+    )
+    
+    # C program run karna
+    output = run_hms_command(input_data)
+    
+    # Message wapas index page par bhejna
+    if "discharged successfully" in output:
+        msg = f"Patient '{discharge_name}' discharged and associated room freed."
+    else:
+        msg = f"Discharge failed or patient not found. Output:\n{output}"
+
+    return render_template('index.html', message=msg, c_output=output)
+
+@app.route('/free_room', methods=['POST'])
+def free_room():
+    """Room ko manually free karne ke liye C backend ko data bhejta hai (Menu 5)."""
+    
+    # 1. HTML form se data lena
+    room_no = request.form.get('room_no')
+
+    # 2. C program ke liye input sequence banana
+    input_data = (
+        "5\n"                   # Menu choice: 5 (Manually Free Room)
+        f"{room_no}\n"          # Room Number
+        "13\n"                  # Final choice: 13 (Exit system)
+    )
+    
+    # C program run karna
+    output = run_hms_command(input_data)
+    
+    # Message wapas index page par bhejna
+    if "SUCCESS: Room" in output or "WARNING: Room" in output:
+        msg = f"Room {room_no} status updated (Check System Output for details)."
+    else:
+        msg = f"Room Freeing failed. Check System Output below."
+
+    return render_template('index.html', message=msg, c_output=output)
+
+
 @app.route('/exit_system', methods=['POST'])
 def exit_system():
-    """System ko safely Exit karta hai aur data save karta hai."""
+    """System ko safely Exit karta hai aur data save karta hai (Menu 13)."""
     
     # C program ko sirf Exit command (13) bhejna
     input_data = "13\n"
